@@ -36,6 +36,7 @@ yarn-error.log*
 .env.local
 .env.local.encrypted
 .env.key
+.tmp_env/
 
 # Arquivos de backup sensíveis
 backup*/
@@ -69,3 +70,5 @@ create-test-*.js
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel

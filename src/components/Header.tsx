@@ -12,7 +12,7 @@ import {
   Menu
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 interface Usuario {
   id: number;
@@ -129,6 +129,10 @@ export default function Header({
 
   // Assinar eventos em tempo real da tabela de pedidos
   useEffect(() => {
+    if (!isSupabaseConfigured) {
+      console.warn('Supabase realtime não está configurado. Ignorando assinatura de eventos no Header.');
+      return;
+    }
     const estabelecimentoId = usuario?.codigo_estabelecimento || usuario?.estabelecimento?.codigo;
     const channel = supabase
       .channel('header-notifications-pedidos')

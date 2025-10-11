@@ -5,7 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Eye, X, RefreshCw, List, Grid3X3, Plus, Trash2, AlertTriangle } from 'lucide-react';
 import { useToast } from '@/contexts/ToastContext';
 import { useRouter } from 'next/navigation';
-import supabase from '@/lib/supabase';
+import supabase, { isSupabaseConfigured } from '@/lib/supabase';
 
 interface Pedido {
   id: number;
@@ -92,38 +92,65 @@ const ListarPedidos: React.FC<ListarPedidosProps> = ({ userRole = 'admin', onNov
 
   // Função para buscar pedidos reais da API
   const buscarPedidos = async () => {
+    setLoading(true);
     try {
-      setLoading(true);
       console.log('🔍 Iniciando busca de pedidos...');
-      
-      const response = await fetch('/api/pedidos/completos', {
+
+      const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
+
+      const params = new URLSearchParams();
+      if (usuario?.codigo_estabelecimento) {
+        params.set('codigo_estabelecimento', String(usuario.codigo_estabelecimento));
+      }
+      const url = `/api/pedidos/completos${params.toString() ? `?${params.toString()}` : ''}`;
+
+      const response = await fetch(url, {
         method: 'GET',
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
       });
-      
+
       console.log('📡 Response status:', response.status);
       console.log('📡 Response ok:', response.ok);
-      
-      const result = await response.json();
+
+      const contentType = response.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      const result = isJson ? await response.json() : null;
+
+      if (!response.ok) {
+        const msg = result?.message || `Erro ${response.status}`;
+        if (response.status === 401) {
+          console.warn('❌ Usuário não autenticado ao buscar pedidos');
+          showError('Sessão expirada ou usuário não autenticado. Faça login novamente.');
+          setPedidos([]);
+        } else {
+          console.error('❌ Erro ao buscar pedidos:', msg);
+          console.log('🔄 Usando dados de exemplo como fallback');
+          setPedidos(pedidosExemplo);
+        }
+        return;
+      }
+
       console.log('📊 Result:', result);
-      
-      if (response.ok && result.success) {
-        console.log('✅ Pedidos carregados com sucesso:', result.data.length, 'pedidos');
-        console.log('📋 Primeiro pedido:', result.data[0]);
-        setPedidos(result.data);
+
+      if (result?.success) {
+        const data = Array.isArray(result.data) ? result.data : [];
+        console.log('✅ Pedidos carregados com sucesso:', data.length, 'pedidos');
+        console.log('📋 Primeiro pedido:', data[0]);
+        setPedidos(data);
       } else {
-        console.error('❌ Erro ao buscar pedidos:', result.message);
+        const msg = result?.message || 'Erro ao carregar pedidos';
+        console.error('❌ Erro ao buscar pedidos:', msg);
         console.log('🔄 Usando dados de exemplo como fallback');
-        // Em caso de erro, manter dados de exemplo
         setPedidos(pedidosExemplo);
       }
     } catch (error) {
       console.error('💥 Erro ao buscar pedidos:', error);
       console.log('🔄 Usando dados de exemplo como fallback');
-      // Em caso de erro, manter dados de exemplo
       setPedidos(pedidosExemplo);
     } finally {
       setLoading(false);
@@ -261,6 +288,10 @@ const ListarPedidos: React.FC<ListarPedidosProps> = ({ userRole = 'admin', onNov
   useEffect(() => {
     buscarPedidos();
 
+    if (!isSupabaseConfigured) {
+      console.warn('Supabase realtime não está configurado. Ignorando assinatura de eventos no Kanban.');
+      return;
+    }
     // Realtime: atualiza automaticamente o Kanban quando houver mudanças na tabela de pedidos
     const channel = supabase
       .channel('kanban-pedidos')

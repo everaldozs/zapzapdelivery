@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":[],"names":[],"mappings":"","debugId":null}},
+    {"offset": {"line": 55, "column": 0}, "map": {"version":3,"sources":["file:///C:/zapzapdelivery/src/app/api/auth/logout/route.ts"],"sourcesContent":["import { NextResponse } from 'next/server';\n\nexport async function POST() {\n  try {\n    const response = NextResponse.json({\n      success: true,\n      message: 'Logout realizado com sucesso'\n    });\n\n    // Remover o cookie de autenticação\n    response.cookies.set('auth-token', '', {\n      httpOnly: true,\n      secure: process.env.NODE_ENV === 'production',\n      sameSite: 'lax',\n      maxAge: 0 // Expira imediatamente\n    });\n\n    return response;\n\n  } catch (error) {\n    console.error('Erro no logout:', error);\n    return NextResponse.json(\n      { error: 'Erro interno do servidor' },\n      { status: 500 }\n    );\n  }\n}"],"names":[],"mappings":";;;;AAAA;;AAEO,eAAe;IACpB,IAAI;QACF,MAAM,WAAW,gJAAY,CAAC,IAAI,CAAC;YACjC,SAAS;YACT,SAAS;QACX;QAEA,mCAAmC;QACnC,SAAS,OAAO,CAAC,GAAG,CAAC,cAAc,IAAI;YACrC,UAAU;YACV,QAAQ,oDAAyB;YACjC,UAAU;YACV,QAAQ,EAAE,uBAAuB;QACnC;QAEA,OAAO;IAET,EAAE,OAAO,OAAO;QACd,QAAQ,KAAK,CAAC,mBAAmB;QACjC,OAAO,gJAAY,CAAC,IAAI,CACtB;YAAE,OAAO;QAA2B,GACpC;YAAE,QAAQ;QAAI;IAElB;AACF","debugId":null}}]
+}

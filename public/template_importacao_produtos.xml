@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<produtos>
+  <produto>
+    <nome_do_produto>X-Burger Clássico</nome_do_produto>
+    <descricao>Hambúrguer artesanal com carne 180g, queijo, alface, tomate e molho especial</descricao>
+    <preco>25.90</preco>
+    <estoque>50</estoque>
+    <estoque_minimo>10</estoque_minimo>
+    <categoria>Hambúrguers</categoria>
+    <ativo>true</ativo>
+    <url_da_imagem>https://exemplo.com/imagem1.jpg</url_da_imagem>
+  </produto>
+  
+  <produto>
+    <nome_do_produto>Batata Frita Grande</nome_do_produto>
+    <descricao>Porção generosa de batata frita crocante temperada</descricao>
+    <preco>12.50</preco>
+    <estoque>30</estoque>
+    <estoque_minimo>5</estoque_minimo>
+    <categoria>Acompanhamentos</categoria>
+    <ativo>true</ativo>
+    <url_da_imagem>https://exemplo.com/imagem2.jpg</url_da_imagem>
+  </produto>
+  
+  <produto>
+    <nome_do_produto>Refrigerante Lata</nome_do_produto>
+    <descricao>Refrigerante gelado 350ml - diversos sabores</descricao>
+    <preco>4.50</preco>
+    <estoque>100</estoque>
+    <estoque_minimo>20</estoque_minimo>
+    <categoria>Bebidas</categoria>
+    <ativo>true</ativo>
+    <url_da_imagem>https://exemplo.com/imagem3.jpg</url_da_imagem>
+  </produto>
+  
+  <produto>
+    <nome_do_produto>Milkshake de Chocolate</nome_do_produto>
+    <descricao>Milkshake cremoso sabor chocolate com chantilly</descricao>
+    <preco>18.90</preco>
+    <estoque>25</estoque>
+    <estoque_minimo>5</estoque_minimo>
+    <categoria>Sobremesas</categoria>
+    <ativo>true</ativo>
+    <url_da_imagem>https://exemplo.com/imagem4.jpg</url_da_imagem>
+  </produto>
+  
+  <produto>
+    <nome_do_produto>Produto Inativo Exemplo</nome_do_produto>
+    <descricao>Exemplo de produto que será importado como inativo</descricao>
+    <preco>10.00</preco>
+    <estoque>0</estoque>
+    <estoque_minimo>0</estoque_minimo>
+    <categoria>Diversos</categoria>
+    <ativo>false</ativo>
+    <url_da_imagem></url_da_imagem>
+  </produto>
+</produtos>

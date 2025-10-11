@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase';
+import { supabaseAdmin } from '@/lib/supabase';
 
 export async function GET(request: NextRequest) {
   try {
-    const supabase = createClient();
+    const supabase = supabaseAdmin;
     const { searchParams } = new URL(request.url);
     const codigo = searchParams.get('codigo');
 
@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const supabase = createClient();
+    const supabase = supabaseAdmin;
     const body = await request.json();
 
     // Validação básica dos campos obrigatórios
@@ -108,7 +108,7 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
-    const supabase = createClient();
+    const supabase = supabaseAdmin;
     const body = await request.json();
     const { searchParams } = new URL(request.url);
     const codigo = searchParams.get('codigo');
@@ -172,7 +172,7 @@ export async function PUT(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
-    const supabase = createClient();
+    const supabase = supabaseAdmin;
     const { searchParams } = new URL(request.url);
     const codigo = searchParams.get('codigo');
 
